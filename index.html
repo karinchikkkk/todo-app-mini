@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-top">
+                <h1>📝 Мои задачи</h1>
+                <button class="theme-toggle" onclick="app.toggleTheme()" aria-label="Переключить тему">
+                    🌙
+                </button>
+            </div>
+            <div class="user-info" id="userInfo"></div>
+        </header>
+        
+        <div class="add-todo">
+            <input type="text" id="todoInput" placeholder="Добавить новую задачу..." 
+                   aria-label="Новая задача" maxlength="200">
+            <button onclick="addTodo()" aria-label="Добавить задачу">➕</button>
+        </div>
+        
+        <div class="filters">
+            <button class="filter-btn active" onclick="app.setFilter('all')">Все</button>
+            <button class="filter-btn" onclick="app.setFilter('active')">Активные</button>
+            <button class="filter-btn" onclick="app.setFilter('completed')">Выполненные</button>
+        </div>
+        
+        <ul class="todo-list" id="todoList" aria-label="Список задач"></ul>
+        
+        <div class="stats">
+            <span id="todoCount">Задач: 0</span>
+            <button onclick="app.clearCompleted()" class="clear-btn">Очистить выполненные</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
